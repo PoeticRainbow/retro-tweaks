@@ -12,14 +12,18 @@ public class GuiMixinNeoforge {
     @Redirect(method = "extractRenderState", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/Hud;leftHeight:I", opcode = Opcodes.PUTFIELD))
     private void retrotweaks$shift_left_height(Hud instance, int value) {
         if (Tweaks.HIDE_XP_BAR.get()) {
-            instance.leftHeight = value + 7;
+            instance.leftHeight = value - 7;
+        } else {
+            instance.leftHeight = value;
         }
     }
 
     @Redirect(method = "extractRenderState", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/Hud;rightHeight:I", opcode = Opcodes.PUTFIELD))
     private void retrotweaks$shift_right_height(Hud instance, int value) {
         if (Tweaks.HIDE_XP_BAR.get()) {
-            instance.rightHeight = value + 7;
+            instance.rightHeight = value - 7;
+        } else {
+            instance.rightHeight = value;
         }
     }
 }
