@@ -23,12 +23,12 @@ public class TweakCategoryHeader extends TweakButtonList.AbstractEntry {
     }
 
     @Override
-    public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+    public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
         child.setMaxWidth(getWidth());
         child.setX(getContentXMiddle() - Minecraft.getInstance().font.width(child.getMessage()) / 2);
         child.setY(getContentYMiddle());
 
-        child.extractRenderState(graphics, mouseX, mouseY, a);
+        child.extractRenderState(graphics);
     }
 
     @Override

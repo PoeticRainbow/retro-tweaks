@@ -10,6 +10,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -30,13 +31,14 @@ public class ConfigScreen extends Screen {
         var buttonHeight = 20;
 
         var title = new StringWidget(width / 2 - font.width(TITLE) / 2, borderHeight / 2, font.width(TITLE), 0, TITLE, font);
-        addRenderableOnly(title);
+        addRenderableWidget(title);
 
         var list = new TweakButtonList(minecraft, width, height - borderHeight * 2, borderHeight);
         addRenderableWidget(list);
 
+
         addRenderableWidget(
-            new Button.Builder(CommonComponents.GUI_DONE, _ -> this.onClose())
+            Button.builder(CommonComponents.GUI_DONE, _ -> this.onClose())
                 .bounds((width - 220) / 2, height - buttonHeight - ((borderHeight - buttonHeight) / 2), 220, buttonHeight)
                 .build()
         );
@@ -63,8 +65,8 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int i, int j, float f) {
-        super.extractRenderState(graphics, i, j, f);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         extractErrors(graphics);
     }
 }

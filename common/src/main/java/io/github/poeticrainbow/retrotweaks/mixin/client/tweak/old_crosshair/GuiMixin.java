@@ -3,12 +3,11 @@ package io.github.poeticrainbow.retrotweaks.mixin.client.tweak.old_crosshair;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import io.github.poeticrainbow.retrotweaks.tweak.Tweaks;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.HitResult;
@@ -24,14 +23,14 @@ public abstract class GuiMixin{
     @Shadow @Final private Minecraft minecraft;
 
     @WrapMethod(method = "extractCrosshair")
-    private void retrotweaks$render_crosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+    private void retrotweaks$render_crosshair(GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (Tweaks.OLD_CROSSHAIR.get()) {
             if ((this.minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR || this.canRenderCrosshairForSpectator(this.minecraft.hitResult)) && !this.minecraft.debugEntries.isCurrentlyEnabled(DebugScreenEntries.THREE_DIMENSIONAL_CROSSHAIR)) {
                 graphics.nextStratum();
-                graphics.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_SPRITE, graphics.guiWidth() / 2 - 7, graphics.guiHeight() / 2 - 7, 15, 15);
+                graphics.blitSprite(GuiPipeline.CROSSHAIR, CROSSHAIR_SPRITE, graphics.guiWidth() / 2 - 7, graphics.guiHeight() / 2 - 7, 15, 15);
             }
         } else {
-            original.call(graphics, deltaTracker);
+            original.call(graphics);
         }
     }
 }

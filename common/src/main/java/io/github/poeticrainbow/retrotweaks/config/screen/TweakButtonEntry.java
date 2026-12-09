@@ -97,13 +97,13 @@ public class TweakButtonEntry extends TweakButtonList.AbstractEntry implements B
     }
 
     @Override
-    public void extractContent(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+    public void extractContent(@NotNull GuiGraphicsExtractor graphics, boolean hovered) {
         // i and j are mouse position
         var textRenderer = graphics.textRenderer();
         var font = Minecraft.getInstance().font;
         textRenderer.accept(getX() + 2, getY() + (getHeight() - font.lineHeight) / 2, label);
         child.setPosition(getX() + getWidth() - BUTTON_WIDTH, getY() + 1);
         child.setWidth(BUTTON_WIDTH);
-        child.extractRenderState(graphics, mouseX, mouseY, a);
+        child.extractRenderState(graphics);
     }
 }

@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import com.mojang.renderpearl.api.commands.RenderPass;
 import io.github.poeticrainbow.retrotweaks.enums.Versions;
 import io.github.poeticrainbow.retrotweaks.tweak.Tweaks;
 import net.minecraft.client.renderer.DynamicGpuData;
@@ -71,7 +70,7 @@ public abstract class SkyRendererMixin {
 
         // dayTime: range [0, 1), aka [sunrise, sunrise), ~[0.5, 1.0) is nighttime, ticks: [0, 24000)
         // starBrightness: range [0, 0.5]
-        float starBrightness = Mth.clamp(1.0F - (Mth.cos(dayTime * (float) Math.PI * 2.0F) * 2.0F + 0.75F), 0.0F, 1.0F);
+        float starBrightness = Mth.clampedLerp(1.0F - (Mth.cos(dayTime * (float) Math.PI * 2.0F) * 2.0F + 0.75F), 0.0F, 1.0F);
 
         return starBrightness * starBrightness * 0.5F;
     }

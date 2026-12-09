@@ -4,6 +4,7 @@ import io.github.poeticrainbow.retrotweaks.mixin.client.required.ScreenAccessor;
 import io.github.poeticrainbow.retrotweaks.tweak.Tweaks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
@@ -28,7 +29,7 @@ public abstract class TitleScreenMixin extends Screen {
     @Shadow private boolean fading;
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    private void retrotweaks$skip_fade_in(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void retrotweaks$skip_fade_in(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (Tweaks.BETA_MAIN_MENU.get()) {
             this.fading = false;
         }
@@ -62,21 +63,22 @@ public abstract class TitleScreenMixin extends Screen {
                         widget.setY(startY + (spacing * 3) + 12);
                         widget.setWidth(98);
                     } else if (msg.equals(Component.translatable("menu.quit").getString())) {
+                        // TODO: fix this not working? quit game button GONE.
                         widget.setX(this.width / 2 + 2);
                         widget.setY(startY + (spacing * 3) + 12);
                         widget.setWidth(98);
                     }
                     // handle bad options
                     else if (msg.equals(Component.translatable("menu.online").getString())) {
-                        widget.visible = false;
+                        widget.setVisible(false);
                         widget.active = false;
                         widget.setX(-1000);
                     } else if (msg.equals(Component.literal("Create Test World").getString())) {
-                        widget.visible = false;
+                        widget.setVisible(false);
                         widget.active = false;
                         widget.setX(-1000);
                     } else if (msg.equals(Component.translatable("fml.menu.mods").getString())) {
-                        widget.visible = false;
+                        widget.setVisible(false);
                         widget.active = false;
                         widget.setX(-1000);
                     }

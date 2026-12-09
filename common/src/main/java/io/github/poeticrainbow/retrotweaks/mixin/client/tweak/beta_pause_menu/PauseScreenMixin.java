@@ -62,7 +62,7 @@ public class PauseScreenMixin extends Screen {
                         widget.setHeight(20);
                         widget.setWidth(200);
                     } else {
-                        widget.visible = false;
+                        widget.setVisible(false);
                         widget.active = false;
                         widget.setX(-1000);
                     }

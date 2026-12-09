@@ -5,10 +5,13 @@ import dev.architectury.utils.Env;
 import io.github.poeticrainbow.retrotweaks.RetroTweaks;
 import io.github.poeticrainbow.retrotweaks.config.Config;
 import joptsimple.internal.Strings;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permission;
 import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 
 import static net.minecraft.commands.Commands.literal;
 
@@ -16,7 +19,7 @@ public class RetroTweaksServerCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return literal(RetroTweaks.MOD_ID + "server")
-            .requires(source -> source.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.ADMINS)))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
             .then(literal("reload")
                       .executes(context -> {
                           Config.init();

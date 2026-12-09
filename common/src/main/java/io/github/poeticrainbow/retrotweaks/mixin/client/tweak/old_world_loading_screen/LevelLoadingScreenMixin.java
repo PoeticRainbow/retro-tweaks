@@ -41,7 +41,7 @@ public class LevelLoadingScreenMixin extends Screen {
     }
 
     @WrapMethod(method = "extractRenderState")
-    public void retrotweaks$render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
+    public void retrotweaks$render(GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (Tweaks.OLD_WORLD_LOADING_SCREEN.get()) {
             int width = this.width / 2;
             int height = this.height / 2;
@@ -70,20 +70,20 @@ public class LevelLoadingScreenMixin extends Screen {
                 this.retrotweaks$draw_progress_bar(graphics, xStart, yStart, barLength, barHeight, smoothedProgress);
             }
         } else {
-            original.call(graphics, mouseX, mouseY, a);
+            original.call(graphics);
         }
     }
 
     @WrapMethod(method = "extractBackground")
-    private void retrotweaks$render_background(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
+    private void retrotweaks$render_background(GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (Tweaks.OLD_WORLD_LOADING_SCREEN.get()) {
-            this.extractPanorama(graphics, a);
+            this.extractPanorama(graphics);
             this.extractBlurredBackground(graphics);
             if (!Tweaks.DIRT_GUI_BACKGROUND.get()) {
                 this.extractMenuBackground(graphics);
             }
         } else {
-            original.call(graphics, mouseX, mouseY, a);
+            original.call(graphics);
         }
     }
 }

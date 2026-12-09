@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(ExperienceBar.class)
 public class ExperienceBarRendererMixin {
     @WrapMethod(method = "extractBackground")
-    public void retrotweaks$render_background(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+    public void retrotweaks$render_background(GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (!Tweaks.HIDE_XP_BAR.get()) {
-            original.call(graphics, deltaTracker);
+            original.call(graphics);
         }
     }
 }

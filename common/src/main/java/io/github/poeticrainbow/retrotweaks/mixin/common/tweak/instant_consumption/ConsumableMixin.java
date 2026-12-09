@@ -18,10 +18,10 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+import java.util.Optional;
+
 @Mixin(Consumable.class)
 public abstract class ConsumableMixin {
-    @Mutable @Shadow @Final private Holder<SoundEvent> sound;
-
     @WrapMethod(method = "consumeTicks")
     private int retrotweaks$override_consume_ticks(Operation<Integer> original) {
         if (Tweaks.INSTANT_CONSUMPTION.get()) {
@@ -48,10 +48,9 @@ public abstract class ConsumableMixin {
     }
 
     @WrapMethod(method = "sound")
-    public Holder<SoundEvent> sound(Operation<Holder<SoundEvent>> original) {
+    public Optional<Holder<SoundEvent>> sound(Operation<Optional<Holder<SoundEvent>>> original) {
         if (Tweaks.INSTANT_CONSUMPTION.get()) {
-            this.sound = Holder.direct(SoundEvents.EMPTY);
-            return this.sound;
+            return Optional.empty();
         } else {
             return original.call();
         }

@@ -5,8 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import io.github.poeticrainbow.retrotweaks.RetroTweaks;
 import io.github.poeticrainbow.retrotweaks.tweak.Tweaks;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -40,15 +40,15 @@ public abstract class GuiMixin {
                     int xOffset = var6 / 2 + 91 - o * 8 - 9;
                     if (o * 2 + 1 < m) {
 
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_FULL_SPRITE, xOffset, yOffset, 9, 9);
+                        graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_FULL_SPRITE, xOffset, yOffset, 9, 9);
                     }
 
                     if (o * 2 + 1 == m) {
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_HALF_SPRITE, xOffset, yOffset, 9, 9);
+                        graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_HALF_SPRITE, xOffset, yOffset, 9, 9);
                     }
 
                     if (o * 2 + 1 > m) {
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_EMPTY_SPRITE, xOffset, yOffset, 9, 9);
+                        graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_EMPTY_SPRITE, xOffset, yOffset, 9, 9);
                     }
                 }
             }
@@ -91,9 +91,9 @@ public abstract class GuiMixin {
 
                 for (int q = 0; q < (n + o); ++q) {
                     if (q < n) {
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AIR_SPRITE, var6 / 2 - 91 + q * 8, yOffset, 9, 9);
+                        graphics.blitSprite(GuiPipeline.TEXTURED, AIR_SPRITE, var6 / 2 - 91 + q * 8, yOffset, 9, 9);
                     } else {
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AIR_POPPING_SPRITE, var6 / 2 - 91 + q * 8, yOffset, 9, 9);
+                        graphics.blitSprite(GuiPipeline.TEXTURED, AIR_POPPING_SPRITE, var6 / 2 - 91 + q * 8, yOffset, 9, 9);
                     }
                 }
             }
