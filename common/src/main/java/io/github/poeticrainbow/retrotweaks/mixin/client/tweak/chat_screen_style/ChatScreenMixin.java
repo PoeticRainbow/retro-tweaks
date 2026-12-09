@@ -34,7 +34,17 @@ public abstract class ChatScreenMixin extends Screen {
         if (Tweaks.CHAT_SCREEN_STYLE.get().isEnabled()) {
             graphics.fill(2, this.height - 14, this.width - 2, this.height - 2, this.minecraft.options.getBackgroundColor(Integer.MIN_VALUE));
             this.minecraft.gui.getChat().extractRenderState(graphics, this.font, this.minecraft.gui.getGuiTicks(), mouseX, mouseY, displayMode, insertionClickMode());
-            graphics.text(this.font, "> " + this.input.getValue() + (this.retrotweaks$updateCounter / 6 % 2 == 0 ? "_" : ""), 4, this.height - 12, 0xFFE0E0E0);
+
+            var cursor = this.retrotweaks$updateCounter / 6 % 2 == 0 ? "_" : "";
+            var content = this.input.getValue();
+            if (this.input.getCursorPosition() < this.input.getValue().length()) {
+                var leftContent = content.substring(0, this.input.getCursorPosition());
+                var rightContent = content.substring(this.input.getCursorPosition());
+                content = leftContent + cursor + rightContent;
+            } else {
+                content = content + cursor;
+            }
+            graphics.text(this.font, "> " + content, 4, this.height - 12, 0xFFE0E0E0);
 
             if (Tweaks.CHAT_SCREEN_STYLE.get().showSuggestions()) {
                 commandSuggestions.extractRenderState(graphics, mouseX, mouseY);
